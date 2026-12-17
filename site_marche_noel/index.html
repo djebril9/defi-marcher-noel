@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12352b">
+<title>Marché de Noël — Assistant vendeur</title>
+<style>
+:root{--bg:#f4f6f2;--panel:#fff;--ink:#17231e;--muted:#718078;--green:#174b3a;--green2:#24664d;--red:#a43b3b;--gold:#c49a45;--line:#e4eae5;--shadow:0 12px 32px rgba(20,50,37,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(115deg,#102f26,#1b5740);color:white;padding:25px max(22px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;gap:13px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#d0e0d6;font-size:13px}.status{border:1px solid #ffffff50;border-radius:30px;padding:7px 12px;font-size:12px;color:#e5f1e9}
+main{max-width:1200px;margin:28px auto;padding:0 22px 50px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.intro h2{font-size:25px;margin:0 0 5px}.intro p{margin:0;color:var(--muted)}.date{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 17px}.tab{border:1px solid var(--line);background:#fff;color:#526158;padding:10px 15px;border-radius:10px;white-space:nowrap;cursor:pointer;font-weight:650}.tab.active{background:var(--green);border-color:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:4px}.metric-note{font-size:12px;color:var(--green2);margin-top:4px}.section{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section h3{margin:0;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);font-weight:650}td{font-size:14px}.rank{color:var(--gold);font-weight:800;width:38px}.bar{height:7px;border-radius:8px;background:#edf1ed;overflow:hidden;min-width:90px}.bar span{display:block;height:100%;background:var(--green2);border-radius:8px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf5ef;color:#246044;font-size:12px;font-weight:700}.pill.warn{background:#fff3e5;color:#98601c}.pill.bad{background:#faeeee;color:#a43b3b}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.input,select{border:1px solid #dbe3dc;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);font:inherit;min-width:180px}.btn{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}.btn:hover{background:var(--green2)}.btn.secondary{background:#edf3ee;color:var(--green)}.empty{padding:25px;text-align:center;color:var(--muted)}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.suggestion{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.suggestion:last-child{border:0}.suggestion strong{display:block}.confidence{font-weight:800;color:var(--green2)}.range-line{display:flex;align-items:center;gap:12px;margin:15px 0}.range-line input{flex:1;accent-color:var(--green)}.big-number{font-size:27px;font-weight:800;color:var(--green)}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.profile{border-top:4px solid var(--gold)}.profile:nth-child(2){border-top-color:#52816a}.profile:nth-child(3){border-top-color:#8b9b9b}.profile h3{margin:0 0 4px}.profile ul{padding-left:19px;margin-bottom:0}.note{font-size:12px;color:var(--muted);margin-top:12px}.footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}}@media(max-width:520px){header{padding:18px}.status{display:none}main{padding:0 14px 35px;margin-top:20px}.intro{display:block}.date{margin-top:8px}.grid{gap:9px}.card{padding:14px}.metric{font-size:25px}.tabs{margin-right:-14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🎄</div><div><h1>Marché de Noël</h1><p>Assistant intelligent du vendeur</p></div></div>
+ <div class="status">● Application prête</div>
+</header>
+<main>
+ <div class="intro"><div><h2>Tableau de bord</h2><p>Comprendre les achats et trouver les meilleures associations.</p></div><div class="date" id="today"></div></div>
+ <nav class="tabs" aria-label="Navigation">
+  <button class="tab active" data-tab="dashboard">Vue générale</button>
+  <button class="tab" data-tab="pairs">Associations</button>
+  <button class="tab" data-tab="seller">Conseiller le vendeur</button>
+  <button class="tab" data-tab="quality">Qualité des règles</button>
+  <button class="tab" data-tab="profiles">Profils clients</button>
+ </nav>
+
+ <section id="dashboard" class="panel active">
+  <div class="grid">
+   <div class="card"><div class="metric-label">Tickets analysés</div><div class="metric" id="ticketCount">—</div><div class="metric-note">Historique chargé</div></div>
+   <div class="card"><div class="metric-label">Articles différents</div><div class="metric" id="articleCount">—</div><div class="metric-note">Références trouvées</div></div>
+   <div class="card"><div class="metric-label">Règles d'association</div><div class="metric" id="ruleCount">—</div><div class="metric-note">Après filtre de support ≥ 5 %</div></div>
+   <div class="card"><div class="metric-label">Articles par ticket</div><div class="metric" id="average">—</div><div class="metric-note">Moyenne des paniers</div></div>
+  </div>
+  <div class="card section"><div class="section-head"><div><h3>Top 5 des articles</h3><p class="sub">Nombre de tickets contenant chaque article.</p></div><span class="pill">US 1A</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Article</th><th>Tickets</th><th>Popularité</th></tr></thead><tbody id="topTable"></tbody></table></div></div>
+ </section>
+
+ <section id="pairs" class="panel">
+  <div class="card"><div class="section-head"><div><h3>Articles achetés ensemble</h3><p class="sub">Les règles sont orientées : A → B n'est pas forcément égal à B → A.</p></div><span class="pill">US 1B</span></div>
+   <div class="controls"><input class="input" id="pairSearch" placeholder="Filtrer par article…"><select id="pairSort"><option value="support">Trier par support</option><option value="confidence">Trier par confiance</option><option value="lift">Trier par lift</option></select></div>
+   <div class="table-wrap section"><table><thead><tr><th>Si le client achète…</th><th>Alors aussi…</th><th>Tickets ensemble</th><th>Support</th><th>Confiance</th><th>Lift</th></tr></thead><tbody id="pairsTable"></tbody></table></div>
+   <p class="note">Le support mesure la part de tous les tickets contenant A et B. Les paires sous 5 % sont écartées.</p>
+  </div>
+ </section>
+
+ <section id="seller" class="panel">
+  <div class="two">
+   <div class="card"><span class="pill">US 1C</span><h3>Que proposer au client ?</h3><p class="sub">Choisis l'article que le client vient d'acheter.</p>
+    <div class="controls section"><select id="articleSelect" class="input"></select><button class="btn" id="suggestBtn">Trouver 2 suggestions</button></div>
+    <div id="suggestions" class="section"><div class="empty">Sélectionne un article pour afficher les suggestions.</div></div>
+   </div>
+   <div class="card"><span class="pill">US 1D</span><h3>Exigence minimale</h3><p class="sub">Plus le seuil est élevé, plus les suggestions doivent être fiables.</p>
+    <div class="range-line"><input id="threshold" type="range" min="0" max="100" value="20"><div class="big-number" id="thresholdValue">20 %</div></div>
+    <p class="sub">Règles qui respectent ce seuil : <strong id="remainingRules">—</strong></p>
+    <button class="btn secondary" id="resetThreshold">Réinitialiser à 20 %</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="quality" class="panel">
+  <div class="card"><span class="pill">US 1E</span><h3>Repérer les associations trompeuses</h3><p class="sub">Le lift compare la confiance observée à la fréquence habituelle de l'article B.</p>
+   <div class="grid section" style="grid-template-columns:repeat(3,1fr)">
+    <div><div class="metric-label">Lift supérieur à 1</div><div class="metric" id="positiveLift">—</div><p class="sub">Association positive</p></div>
+    <div><div class="metric-label">Lift égal à 1</div><div class="metric" id="neutralLift">—</div><p class="sub">Pas de lien particulier</p></div>
+    <div><div class="metric-label">Lift inférieur à 1</div><div class="metric" id="negativeLift">—</div><p class="sub">Association négative</p></div>
+   </div>
+   <div class="section-head section"><div><h3>Règles à examiner / écarter</h3><p class="sub">Un lift ≤ 1 ne démontre pas une association positive.</p></div></div>
+   <div class="table-wrap"><table><thead><tr><th>Article A</th><th>Article B</th><th>Confiance</th><th>Lift</th><th>Interprétation</th></tr></thead><tbody id="qualityTable"></tbody></table></div>
+   <p class="note">Le lift indique une association statistique, pas une preuve de causalité.</p>
+  </div>
+ </section>
+
+ <section id="profiles" class="panel">
+  <div class="card"><span class="pill">US 1F — Bonus</span><h3>Trois profils de clients</h3><p class="sub">Regroupement exploratoire des tickets selon les articles présents dans les paniers.</p>
+   <div id="profilesContent" class="profile-grid section"></div>
+   <p class="note">Les profils sont calculés automatiquement à partir des paniers de ce jeu de données. Ils décrivent des habitudes d'achat, pas des personnes identifiées.</p>
+  </div>
+ </section>
+ <div class="footer">Données fictives fournies pour le défi pédagogique · Analyse réalisée dans le navigateur</div>
+</main>
+<script>
+const TICKETS = [{"ticket": "1", "articles": ["bonnet", "jouet en bois"]}, {"ticket": "2", "articles": ["fromage", "saucisson"]}, {"ticket": "3", "articles": ["papier cadeau", "vin chaud"]}, {"ticket": "4", "articles": ["bonnet", "bougie"]}, {"ticket": "5", "articles": ["fromage", "gants", "saucisson"]}, {"ticket": "6", "articles": ["bougie", "boule de Noel", "vin chaud"]}, {"ticket": "7", "articles": ["bonnet", "gants"]}, {"ticket": "8", "articles": ["bonnet", "vin chaud"]}, {"ticket": "9", "articles": ["fromage", "papier cadeau", "saucisson"]}, {"ticket": "10", "articles": ["bougie", "savon"]}, {"ticket": "11", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "12", "articles": ["jouet en bois", "pain d epices", "papier cadeau", "vin chaud"]}, {"ticket": "13", "articles": ["bonnet", "bougie", "savon"]}, {"ticket": "14", "articles": ["boule de Noel", "gants", "marrons"]}, {"ticket": "15", "articles": ["boule de Noel", "jouet en bois"]}, {"ticket": "16", "articles": ["bonnet", "boule de Noel", "gants"]}, {"ticket": "17", "articles": ["marrons", "pain d epices"]}, {"ticket": "18", "articles": ["boule de Noel", "pain d epices", "vin chaud"]}, {"ticket": "19", "articles": ["bougie", "fromage", "gants", "marrons", "pain d epices", "savon"]}, {"ticket": "20", "articles": ["saucisson", "vin chaud"]}, {"ticket": "21", "articles": ["jouet en bois", "pain d epices", "papier cadeau", "savon", "vin chaud"]}, {"ticket": "22", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "23", "articles": ["boule de Noel", "gants"]}, {"ticket": "24", "articles": ["fromage", "saucisson"]}, {"ticket": "25", "articles": ["fromage", "pain d epices"]}, {"ticket": "26", "articles": ["pain d epices", "savon"]}, {"ticket": "27", "articles": ["gants", "marrons", "vin chaud"]}, {"ticket": "28", "articles": ["gants", "papier cadeau"]}, {"ticket": "29", "articles": ["bougie", "papier cadeau", "vin chaud"]}, {"ticket": "30", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "31", "articles": ["marrons", "pain d epices", "savon"]}, {"ticket": "32", "articles": ["gants", "pain d epices", "savon"]}, {"ticket": "33", "articles": ["bougie", "pain d epices", "savon"]}, {"ticket": "34", "articles": ["bonnet", "papier cadeau"]}, {"ticket": "35", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "36", "articles": ["bonnet", "gants", "vin chaud"]}, {"ticket": "37", "articles": ["bougie", "jouet en bois", "papier cadeau"]}, {"ticket": "38", "articles": ["bougie", "boule de Noel", "savon"]}, {"ticket": "39", "articles": ["pain d epices", "saucisson", "savon"]}, {"ticket": "40", "articles": ["fromage", "pain d epices"]}, {"ticket": "41", "articles": ["pain d epices", "saucisson", "savon"]}, {"ticket": "42", "articles": ["bougie", "marrons"]}, {"ticket": "43", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "44", "articles": ["bonnet", "gants", "jouet en bois"]}, {"ticket": "45", "articles": ["boule de Noel", "fromage", "savon"]}, {"ticket": "46", "articles": ["bonnet", "papier cadeau", "saucisson"]}, {"ticket": "47", "articles": ["fromage", "gants", "papier cadeau"]}, {"ticket": "48", "articles": ["fromage", "vin chaud"]}, {"ticket": "49", "articles": ["gants", "pain d epices", "savon"]}, {"ticket": "50", "articles": ["bougie", "boule de Noel", "saucisson"]}, {"ticket": "51", "articles": ["fromage", "saucisson", "savon"]}, {"ticket": "52", "articles": ["bonnet", "papier cadeau", "saucisson"]}, {"ticket": "53", "articles": ["jouet en bois", "savon"]}, {"ticket": "54", "articles": ["bonnet", "bougie", "gants", "pain d epices"]}, {"ticket": "55", "articles": ["boule de Noel", "saucisson"]}, {"ticket": "56", "articles": ["bougie", "boule de Noel", "papier cadeau"]}, {"ticket": "57", "articles": ["jouet en bois", "savon"]}, {"ticket": "58", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "59", "articles": ["fromage", "marrons"]}, {"ticket": "60", "articles": ["marrons", "vin chaud"]}, {"ticket": "61", "articles": ["bonnet", "saucisson"]}, {"ticket": "62", "articles": ["pain d epices", "saucisson", "vin chaud"]}, {"ticket": "63", "articles": ["jouet en bois", "papier cadeau", "saucisson"]}, {"ticket": "64", "articles": ["fromage", "marrons", "saucisson"]}, {"ticket": "65", "articles": ["fromage", "saucisson"]}, {"ticket": "66", "articles": ["jouet en bois", "marrons", "papier cadeau", "saucisson"]}, {"ticket": "67", "articles": ["bonnet", "jouet en bois"]}, {"ticket": "68", "articles": ["boule de Noel", "gants", "pain d epices"]}, {"ticket": "69", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "70", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "71", "articles": ["boule de Noel", "saucisson", "vin chaud"]}, {"ticket": "72", "articles": ["bougie", "fromage", "saucisson", "savon"]}, {"ticket": "73", "articles": ["bonnet", "marrons"]}, {"ticket": "74", "articles": ["marrons", "papier cadeau", "vin chaud"]}, {"ticket": "75", "articles": ["bougie", "gants"]}, {"ticket": "76", "articles": ["papier cadeau", "vin chaud"]}, {"ticket": "77", "articles": ["bonnet", "gants"]}, {"ticket": "78", "articles": ["bougie", "pain d epices", "vin chaud"]}, {"ticket": "79", "articles": ["fromage", "saucisson", "savon"]}, {"ticket": "80", "articles": ["papier cadeau", "saucisson"]}, {"ticket": "81", "articles": ["bonnet", "pain d epices", "saucisson", "vin chaud"]}, {"ticket": "82", "articles": ["bonnet", "gants", "marrons"]}, {"ticket": "83", "articles": ["bonnet", "bougie", "gants", "pain d epices", "vin chaud"]}, {"ticket": "84", "articles": ["boule de Noel", "vin chaud"]}, {"ticket": "85", "articles": ["jouet en bois", "marrons", "saucisson"]}, {"ticket": "86", "articles": ["bonnet", "fromage"]}, {"ticket": "87", "articles": ["bougie", "papier cadeau", "savon"]}, {"ticket": "88", "articles": ["bougie", "pain d epices", "vin chaud"]}, {"ticket": "89", "articles": ["gants", "jouet en bois", "pain d epices"]}, {"ticket": "90", "articles": ["bonnet", "fromage"]}, {"ticket": "91", "articles": ["fromage", "marrons", "saucisson"]}, {"ticket": "92", "articles": ["fromage", "pain d epices"]}, {"ticket": "93", "articles": ["pain d epices", "savon"]}, {"ticket": "94", "articles": ["bonnet", "gants"]}, {"ticket": "95", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "96", "articles": ["marrons", "pain d epices", "papier cadeau"]}, {"ticket": "97", "articles": ["gants", "jouet en bois"]}, {"ticket": "98", "articles": ["boule de Noel", "jouet en bois", "papier cadeau"]}, {"ticket": "99", "articles": ["saucisson", "savon"]}, {"ticket": "100", "articles": ["bougie", "marrons"]}, {"ticket": "101", "articles": ["bougie", "boule de Noel", "marrons", "savon"]}, {"ticket": "102", "articles": ["bonnet", "savon"]}, {"ticket": "103", "articles": ["gants", "vin chaud"]}, {"ticket": "104", "articles": ["bonnet", "jouet en bois", "pain d epices"]}, {"ticket": "105", "articles": ["bonnet", "pain d epices"]}, {"ticket": "106", "articles": ["pain d epices", "papier cadeau"]}, {"ticket": "107", "articles": ["bonnet", "gants"]}, {"ticket": "108", "articles": ["bougie", "boule de Noel", "pain d epices", "papier cadeau", "savon"]}, {"ticket": "109", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "110", "articles": ["boule de Noel", "gants", "savon"]}, {"ticket": "111", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "112", "articles": ["pain d epices", "savon"]}, {"ticket": "113", "articles": ["gants", "marrons"]}, {"ticket": "114", "articles": ["bougie", "pain d epices", "savon"]}, {"ticket": "115", "articles": ["bonnet", "gants", "pain d epices"]}, {"ticket": "116", "articles": ["fromage", "saucisson"]}, {"ticket": "117", "articles": ["fromage", "vin chaud"]}, {"ticket": "118", "articles": ["bonnet", "bougie", "gants", "marrons", "saucisson"]}, {"ticket": "119", "articles": ["boule de Noel", "marrons", "savon"]}, {"ticket": "120", "articles": ["jouet en bois", "pain d epices", "papier cadeau"]}, {"ticket": "121", "articles": ["bonnet", "saucisson"]}, {"ticket": "122", "articles": ["boule de Noel", "marrons", "pain d epices"]}, {"ticket": "123", "articles": ["fromage", "marrons", "saucisson"]}, {"ticket": "124", "articles": ["bougie", "savon"]}, {"ticket": "125", "articles": ["bougie", "savon"]}, {"ticket": "126", "articles": ["bougie", "savon", "vin chaud"]}, {"ticket": "127", "articles": ["marrons", "savon"]}, {"ticket": "128", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "129", "articles": ["bonnet", "fromage", "vin chaud"]}, {"ticket": "130", "articles": ["fromage", "pain d epices", "saucisson", "savon"]}, {"ticket": "131", "articles": ["jouet en bois", "saucisson", "vin chaud"]}, {"ticket": "132", "articles": ["bonnet", "gants"]}, {"ticket": "133", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "134", "articles": ["bonnet", "pain d epices", "papier cadeau"]}, {"ticket": "135", "articles": ["jouet en bois", "saucisson"]}, {"ticket": "136", "articles": ["marrons", "pain d epices"]}, {"ticket": "137", "articles": ["jouet en bois", "vin chaud"]}, {"ticket": "138", "articles": ["bonnet", "gants"]}, {"ticket": "139", "articles": ["gants", "papier cadeau"]}, {"ticket": "140", "articles": ["bonnet", "pain d epices", "vin chaud"]}, {"ticket": "141", "articles": ["jouet en bois", "saucisson"]}, {"ticket": "142", "articles": ["bonnet", "saucisson"]}, {"ticket": "143", "articles": ["bougie", "pain d epices", "vin chaud"]}, {"ticket": "144", "articles": ["gants", "savon"]}, {"ticket": "145", "articles": ["bougie", "pain d epices", "savon", "vin chaud"]}, {"ticket": "146", "articles": ["bougie", "savon"]}, {"ticket": "147", "articles": ["gants", "marrons", "saucisson"]}, {"ticket": "148", "articles": ["gants", "saucisson", "savon"]}, {"ticket": "149", "articles": ["jouet en bois", "marrons", "pain d epices"]}, {"ticket": "150", "articles": ["papier cadeau", "savon"]}, {"ticket": "151", "articles": ["fromage", "savon"]}, {"ticket": "152", "articles": ["bougie", "pain d epices"]}, {"ticket": "153", "articles": ["bonnet", "gants"]}, {"ticket": "154", "articles": ["papier cadeau", "saucisson", "savon"]}, {"ticket": "155", "articles": ["pain d epices", "papier cadeau"]}, {"ticket": "156", "articles": ["boule de Noel", "pain d epices", "saucisson", "vin chaud"]}, {"ticket": "157", "articles": ["fromage", "saucisson"]}, {"ticket": "158", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "159", "articles": ["fromage", "jouet en bois", "marrons"]}, {"ticket": "160", "articles": ["bonnet", "gants", "vin chaud"]}, {"ticket": "161", "articles": ["jouet en bois", "pain d epices"]}, {"ticket": "162", "articles": ["bougie", "saucisson", "savon"]}, {"ticket": "163", "articles": ["bonnet", "marrons", "pain d epices"]}, {"ticket": "164", "articles": ["bonnet", "pain d epices", "vin chaud"]}, {"ticket": "165", "articles": ["bougie", "marrons", "saucisson"]}, {"ticket": "166", "articles": ["bougie", "pain d epices", "papier cadeau", "savon"]}, {"ticket": "167", "articles": ["bougie", "jouet en bois", "papier cadeau", "savon"]}, {"ticket": "168", "articles": ["boule de Noel", "gants", "marrons"]}, {"ticket": "169", "articles": ["bonnet", "gants", "marrons", "pain d epices"]}, {"ticket": "170", "articles": ["boule de Noel", "pain d epices", "savon"]}, {"ticket": "171", "articles": ["boule de Noel", "saucisson"]}, {"ticket": "172", "articles": ["boule de Noel", "pain d epices", "savon"]}, {"ticket": "173", "articles": ["bonnet", "vin chaud"]}, {"ticket": "174", "articles": ["jouet en bois", "pain d epices"]}, {"ticket": "175", "articles": ["fromage", "gants", "jouet en bois", "papier cadeau"]}, {"ticket": "176", "articles": ["fromage", "pain d epices", "vin chaud"]}, {"ticket": "177", "articles": ["bougie", "fromage", "jouet en bois", "vin chaud"]}, {"ticket": "178", "articles": ["fromage", "marrons", "saucisson"]}, {"ticket": "179", "articles": ["fromage", "marrons"]}, {"ticket": "180", "articles": ["marrons", "vin chaud"]}, {"ticket": "181", "articles": ["bougie", "papier cadeau"]}, {"ticket": "182", "articles": ["fromage", "saucisson"]}, {"ticket": "183", "articles": ["bonnet", "gants", "jouet en bois", "papier cadeau"]}, {"ticket": "184", "articles": ["papier cadeau", "savon"]}, {"ticket": "185", "articles": ["fromage", "gants", "saucisson"]}, {"ticket": "186", "articles": ["bougie", "jouet en bois"]}, {"ticket": "187", "articles": ["fromage", "jouet en bois", "marrons", "papier cadeau", "saucisson"]}, {"ticket": "188", "articles": ["fromage", "papier cadeau"]}, {"ticket": "189", "articles": ["bonnet", "bougie", "marrons"]}, {"ticket": "190", "articles": ["jouet en bois", "pain d epices", "papier cadeau", "vin chaud"]}, {"ticket": "191", "articles": ["jouet en bois", "pain d epices"]}, {"ticket": "192", "articles": ["fromage", "marrons", "papier cadeau", "saucisson"]}, {"ticket": "193", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "194", "articles": ["bougie", "pain d epices", "papier cadeau", "savon", "vin chaud"]}, {"ticket": "195", "articles": ["bonnet", "boule de Noel", "gants"]}, {"ticket": "196", "articles": ["boule de Noel", "pain d epices"]}, {"ticket": "197", "articles": ["jouet en bois", "pain d epices", "papier cadeau", "vin chaud"]}, {"ticket": "198", "articles": ["savon", "vin chaud"]}, {"ticket": "199", "articles": ["bougie", "marrons"]}, {"ticket": "200", "articles": ["bonnet", "marrons"]}, {"ticket": "201", "articles": ["fromage", "saucisson"]}, {"ticket": "202", "articles": ["boule de Noel", "fromage", "pain d epices", "vin chaud"]}, {"ticket": "203", "articles": ["fromage", "gants", "jouet en bois", "papier cadeau", "saucisson"]}, {"ticket": "204", "articles": ["fromage", "papier cadeau", "saucisson"]}, {"ticket": "205", "articles": ["boule de Noel", "pain d epices"]}, {"ticket": "206", "articles": ["bonnet", "pain d epices"]}, {"ticket": "207", "articles": ["marrons", "savon"]}, {"ticket": "208", "articles": ["gants", "papier cadeau"]}, {"ticket": "209", "articles": ["pain d epices", "papier cadeau"]}, {"ticket": "210", "articles": ["boule de Noel", "saucisson"]}, {"ticket": "211", "articles": ["bonnet", "papier cadeau", "saucisson"]}, {"ticket": "212", "articles": ["bonnet", "marrons", "vin chaud"]}, {"ticket": "213", "articles": ["boule de Noel", "fromage"]}, {"ticket": "214", "articles": ["bonnet", "marrons"]}, {"ticket": "215", "articles": ["fromage", "jouet en bois", "papier cadeau"]}, {"ticket": "216", "articles": ["bonnet", "marrons"]}, {"ticket": "217", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "218", "articles": ["bougie", "savon"]}, {"ticket": "219", "articles": ["bonnet", "fromage", "marrons", "pain d epices"]}, {"ticket": "220", "articles": ["boule de Noel", "gants", "savon"]}, {"ticket": "221", "articles": ["gants", "vin chaud"]}, {"ticket": "222", "articles": ["bougie", "gants"]}, {"ticket": "223", "articles": ["bougie", "boule de Noel", "gants"]}, {"ticket": "224", "articles": ["bonnet", "bougie", "saucisson"]}, {"ticket": "225", "articles": ["bonnet", "bougie", "gants"]}, {"ticket": "226", "articles": ["bougie", "pain d epices", "papier cadeau", "savon", "vin chaud"]}, {"ticket": "227", "articles": ["bonnet", "pain d epices"]}, {"ticket": "228", "articles": ["bougie", "fromage"]}, {"ticket": "229", "articles": ["bougie", "papier cadeau"]}, {"ticket": "230", "articles": ["fromage", "savon"]}, {"ticket": "231", "articles": ["bougie", "boule de Noel", "fromage", "marrons", "saucisson"]}, {"ticket": "232", "articles": ["boule de Noel", "savon"]}, {"ticket": "233", "articles": ["bougie", "boule de Noel", "marrons"]}, {"ticket": "234", "articles": ["fromage", "saucisson"]}, {"ticket": "235", "articles": ["pain d epices", "vin chaud"]}, {"ticket": "236", "articles": ["bougie", "boule de Noel", "pain d epices"]}, {"ticket": "237", "articles": ["fromage", "gants"]}, {"ticket": "238", "articles": ["bougie", "pain d epices", "saucisson"]}, {"ticket": "239", "articles": ["bonnet", "fromage", "savon"]}, {"ticket": "240", "articles": ["fromage", "marrons"]}, {"ticket": "241", "articles": ["boule de Noel", "saucisson", "vin chaud"]}, {"ticket": "242", "articles": ["fromage", "saucisson"]}, {"ticket": "243", "articles": ["boule de Noel", "papier cadeau", "vin chaud"]}, {"ticket": "244", "articles": ["marrons", "pain d epices", "vin chaud"]}, {"ticket": "245", "articles": ["fromage", "gants", "saucisson", "savon"]}, {"ticket": "246", "articles": ["bonnet", "fromage", "gants", "saucisson"]}, {"ticket": "247", "articles": ["jouet en bois", "papier cadeau"]}, {"ticket": "248", "articles": ["gants", "savon", "vin chaud"]}, {"ticket": "249", "articles": ["gants", "pain d epices", "saucisson"]}, {"ticket": "250", "articles": ["bougie", "saucisson", "savon"]}];
+const SUPPORT_MIN = 0.05;
+let threshold = 20;
+const $ = id => document.getElementById(id);
+const pct = n => (n*100).toFixed(1).replace('.',',') + ' %';
+const clean = s => s.replaceAll('_',' ').replace(/\b\w/g, c=>c.toUpperCase());
+const baskets = TICKETS.map(t => new Set(t.articles));
+const ticketCount = baskets.length;
+const counts = new Map();
+for (const basket of baskets) for (const a of basket) counts.set(a,(counts.get(a)||0)+1);
+const articles = [...counts.keys()].sort((a,b)=>a.localeCompare(b,'fr'));
+const rules = [];
+for (const a of articles) for (const b of articles) {
+ if (a===b) continue;
+ let together=0;
+ for (const basket of baskets) if (basket.has(a)&&basket.has(b)) together++;
+ const support=together/ticketCount, confidence=together/counts.get(a), lift=confidence/(counts.get(b)/ticketCount);
+ if (support>=SUPPORT_MIN) rules.push({a,b,together,support,confidence,lift});
+}
+const byArticle = new Map(articles.map(a=>[a,rules.filter(r=>r.a===a)]));
+function renderDashboard(){
+ $('ticketCount').textContent=ticketCount;
+ $('articleCount').textContent=articles.length;
+ $('ruleCount').textContent=rules.length;
+ $('average').textContent=(baskets.reduce((s,b)=>s+b.size,0)/ticketCount).toFixed(2).replace('.',',');
+ const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,5), max=top[0]?.[1]||1;
+ $('topTable').innerHTML=top.map(([a,n],i)=>`<tr><td class="rank">${i+1}</td><td><strong>${clean(a)}</strong></td><td>${n}</td><td><div class="bar"><span style="width:${n/max*100}%"></span></div></td></tr>`).join('');
+}
+function renderPairs(){
+ const query=$('pairSearch').value.trim().toLocaleLowerCase('fr');
+ const sort=$('pairSort').value;
+ const list=rules.filter(r=>!query||r.a.includes(query)||r.b.includes(query)).sort((x,y)=>y[sort]-x[sort]);
+ $('pairsTable').innerHTML=list.length?list.map(r=>`<tr><td>${clean(r.a)}</td><td><strong>${clean(r.b)}</strong></td><td>${r.together}</td><td>${pct(r.support)}</td><td>${pct(r.confidence)}</td><td><span class="pill ${r.lift>1?'':'warn'}">${r.lift.toFixed(2).replace('.',',')}</span></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Aucune règle trouvée.</td></tr>';
+}
+function renderThreshold(){
+ $('thresholdValue').textContent=threshold+' %';
+ $('remainingRules').textContent=rules.filter(r=>r.confidence>=threshold/100).length;
+}
+function renderSuggestions(){
+ const a=$('articleSelect').value;
+ const list=(byArticle.get(a)||[]).filter(r=>r.confidence>=threshold/100).sort((x,y)=>y.confidence-x.confidence).slice(0,2);
+ $('suggestions').innerHTML=list.length?list.map(r=>`<div class="suggestion"><div><strong>${clean(r.b)}</strong><span class="sub">Présent dans ${r.together} tickets avec ${clean(a)}</span></div><div class="confidence">${pct(r.confidence)}</div></div>`).join(''):'<div class="empty">Aucune suggestion ne respecte le seuil actuel. Essaie de diminuer le seuil.</div>';
+}
+function renderQuality(){
+ const pos=rules.filter(r=>r.lift>1).length, neutral=rules.filter(r=>Math.abs(r.lift-1)<1e-9).length, neg=rules.filter(r=>r.lift<1).length;
+ $('positiveLift').textContent=pos;$('neutralLift').textContent=neutral;$('negativeLift').textContent=neg;
+ const list=rules.filter(r=>r.lift<=1).sort((a,b)=>a.lift-b.lift).slice(0,30);
+ $('qualityTable').innerHTML=list.length?list.map(r=>`<tr><td>${clean(r.a)}</td><td>${clean(r.b)}</td><td>${pct(r.confidence)}</td><td>${r.lift.toFixed(2)}</td><td><span class="pill ${r.lift<1?'bad':'warn'}">${r.lift<1?'À écarter':'Neutre'}</span></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Aucune règle à examiner.</td></tr>';
+}
+// K-means simple sur les paniers (présence/absence des articles), avec initialisation déterministe.
+function makeProfiles(){
+ const vectors=baskets.map(b=>articles.map(a=>b.has(a)?1:0));
+ let centers=[0,Math.floor(vectors.length/2),vectors.length-1].map(i=>vectors[i].slice());
+ let groups=[[],[],[]];
+ for(let iter=0;iter<20;iter++){
+  groups=[[],[],[]];
+  vectors.forEach((v,i)=>{
+   let best=0,dist=Infinity;
+   centers.forEach((c,k)=>{let d=v.reduce((s,x,j)=>s+(x-c[j])**2,0);if(d<dist){dist=d;best=k;}});
+   groups[best].push(i);
+  });
+  centers=centers.map((c,k)=>c.map((_,j)=>groups[k].length?groups[k].reduce((s,i)=>s+vectors[i][j],0)/groups[k].length:c[j]));
+ }
+ const names=['Les gourmands','Les amateurs de cadeaux','Les visiteurs polyvalents'];
+ const result=groups.map((g,k)=>{
+  const sums=articles.map((a,j)=>({a,n:g.reduce((s,i)=>s+vectors[i][j],0)})).sort((x,y)=>y.n-x.n);
+  return {name:names[k],size:g.length,top:sums.slice(0,3).filter(x=>x.n>0).map(x=>x.a)};
+ });
+ $('profilesContent').innerHTML=result.map(p=>`<div class="card profile"><h3>${p.name}</h3><div class="big-number">${p.size}</div><p class="sub">tickets dans ce groupe</p><strong>Articles phares</strong><ul>${p.top.map(a=>`<li>${clean(a)}</li>`).join('')||'<li>Pas d’article dominant</li>'}</ul></div>`).join('');
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+}));
+$('pairSearch').addEventListener('input',renderPairs);$('pairSort').addEventListener('change',renderPairs);
+$('threshold').addEventListener('input',e=>{threshold=Number(e.target.value);renderThreshold();});
+$('resetThreshold').addEventListener('click',()=>{$('threshold').value=20;threshold=20;renderThreshold();});
+$('suggestBtn').addEventListener('click',renderSuggestions);
+$('articleSelect').innerHTML=articles.map(a=>`<option value="${a}">${clean(a)}</option>`).join('');
+$('today').textContent=new Intl.DateTimeFormat('fr-FR',{dateStyle:'long'}).format(new Date());
+renderDashboard();renderPairs();renderThreshold();renderQuality();makeProfiles();
+</script>
+</body></html>
