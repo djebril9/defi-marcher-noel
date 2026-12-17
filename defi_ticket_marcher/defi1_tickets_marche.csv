@@ -1,0 +1,668 @@
+ticket,article
+1,bonnet
+1,jouet en bois
+2,fromage
+2,saucisson
+3,papier cadeau
+3,vin chaud
+4,bonnet
+4,bougie
+5,fromage
+5,gants
+5,saucisson
+6,bougie
+6,boule de Noel
+6,vin chaud
+7,bonnet
+7,gants
+8,bonnet
+8,vin chaud
+9,fromage
+9,papier cadeau
+9,saucisson
+10,bougie
+10,savon
+11,pain d epices
+11,vin chaud
+12,jouet en bois
+12,pain d epices
+12,papier cadeau
+12,vin chaud
+13,bonnet
+13,bougie
+13,savon
+14,boule de Noel
+14,gants
+14,marrons
+15,boule de Noel
+15,jouet en bois
+16,bonnet
+16,boule de Noel
+16,gants
+17,marrons
+17,pain d epices
+18,boule de Noel
+18,pain d epices
+18,vin chaud
+19,bougie
+19,fromage
+19,gants
+19,marrons
+19,pain d epices
+19,savon
+20,saucisson
+20,vin chaud
+21,jouet en bois
+21,pain d epices
+21,papier cadeau
+21,savon
+21,vin chaud
+22,pain d epices
+22,vin chaud
+23,boule de Noel
+23,gants
+24,fromage
+24,saucisson
+25,fromage
+25,pain d epices
+26,pain d epices
+26,savon
+27,gants
+27,marrons
+27,vin chaud
+28,gants
+28,papier cadeau
+29,bougie
+29,papier cadeau
+29,vin chaud
+30,pain d epices
+30,vin chaud
+31,marrons
+31,pain d epices
+31,savon
+32,gants
+32,pain d epices
+32,savon
+33,bougie
+33,pain d epices
+33,savon
+34,bonnet
+34,papier cadeau
+35,jouet en bois
+35,papier cadeau
+36,bonnet
+36,gants
+36,vin chaud
+37,bougie
+37,jouet en bois
+37,papier cadeau
+38,bougie
+38,boule de Noel
+38,savon
+39,pain d epices
+39,saucisson
+39,savon
+40,fromage
+40,pain d epices
+41,pain d epices
+41,saucisson
+41,savon
+42,bougie
+42,marrons
+43,jouet en bois
+43,papier cadeau
+44,bonnet
+44,gants
+44,jouet en bois
+45,boule de Noel
+45,fromage
+45,savon
+46,bonnet
+46,papier cadeau
+46,saucisson
+47,fromage
+47,gants
+47,papier cadeau
+48,fromage
+48,vin chaud
+49,gants
+49,pain d epices
+49,savon
+50,bougie
+50,boule de Noel
+50,saucisson
+51,fromage
+51,saucisson
+51,savon
+52,bonnet
+52,papier cadeau
+52,saucisson
+53,jouet en bois
+53,savon
+54,bonnet
+54,bougie
+54,gants
+54,pain d epices
+55,boule de Noel
+55,saucisson
+56,bougie
+56,boule de Noel
+56,papier cadeau
+57,jouet en bois
+57,savon
+58,jouet en bois
+58,papier cadeau
+59,fromage
+59,marrons
+60,marrons
+60,vin chaud
+61,bonnet
+61,saucisson
+62,pain d epices
+62,saucisson
+62,vin chaud
+63,jouet en bois
+63,papier cadeau
+63,saucisson
+64,fromage
+64,marrons
+64,saucisson
+65,fromage
+65,saucisson
+66,jouet en bois
+66,marrons
+66,papier cadeau
+66,saucisson
+67,bonnet
+67,jouet en bois
+68,boule de Noel
+68,gants
+68,pain d epices
+69,pain d epices
+69,vin chaud
+70,jouet en bois
+70,papier cadeau
+71,boule de Noel
+71,saucisson
+71,vin chaud
+72,bougie
+72,fromage
+72,saucisson
+72,savon
+73,bonnet
+73,marrons
+74,marrons
+74,papier cadeau
+74,vin chaud
+75,bougie
+75,gants
+76,papier cadeau
+76,vin chaud
+77,bonnet
+77,gants
+78,bougie
+78,pain d epices
+78,vin chaud
+79,fromage
+79,saucisson
+79,savon
+80,papier cadeau
+80,saucisson
+81,bonnet
+81,pain d epices
+81,saucisson
+81,vin chaud
+82,bonnet
+82,gants
+82,marrons
+83,bonnet
+83,bougie
+83,gants
+83,pain d epices
+83,vin chaud
+84,boule de Noel
+84,vin chaud
+85,jouet en bois
+85,marrons
+85,saucisson
+86,bonnet
+86,fromage
+87,bougie
+87,papier cadeau
+87,savon
+88,bougie
+88,pain d epices
+88,vin chaud
+89,gants
+89,jouet en bois
+89,pain d epices
+90,bonnet
+90,fromage
+91,fromage
+91,marrons
+91,saucisson
+92,fromage
+92,pain d epices
+93,pain d epices
+93,savon
+94,bonnet
+94,gants
+95,jouet en bois
+95,papier cadeau
+96,marrons
+96,pain d epices
+96,papier cadeau
+97,gants
+97,jouet en bois
+98,boule de Noel
+98,jouet en bois
+98,papier cadeau
+99,saucisson
+99,savon
+100,bougie
+100,marrons
+101,bougie
+101,boule de Noel
+101,marrons
+101,savon
+102,bonnet
+102,savon
+103,gants
+103,vin chaud
+104,bonnet
+104,jouet en bois
+104,pain d epices
+105,bonnet
+105,pain d epices
+106,pain d epices
+106,papier cadeau
+107,bonnet
+107,gants
+108,bougie
+108,boule de Noel
+108,pain d epices
+108,papier cadeau
+108,savon
+109,pain d epices
+109,vin chaud
+110,boule de Noel
+110,gants
+110,savon
+111,pain d epices
+111,vin chaud
+112,pain d epices
+112,savon
+113,gants
+113,marrons
+114,bougie
+114,pain d epices
+114,savon
+115,bonnet
+115,gants
+115,pain d epices
+116,fromage
+116,saucisson
+117,fromage
+117,vin chaud
+118,bonnet
+118,bougie
+118,gants
+118,marrons
+118,saucisson
+119,boule de Noel
+119,marrons
+119,savon
+120,jouet en bois
+120,pain d epices
+120,papier cadeau
+121,bonnet
+121,saucisson
+122,boule de Noel
+122,marrons
+122,pain d epices
+123,fromage
+123,marrons
+123,saucisson
+124,bougie
+124,savon
+125,bougie
+125,savon
+126,bougie
+126,savon
+126,vin chaud
+127,marrons
+127,savon
+128,jouet en bois
+128,papier cadeau
+129,bonnet
+129,fromage
+129,vin chaud
+130,fromage
+130,pain d epices
+130,saucisson
+130,savon
+131,jouet en bois
+131,saucisson
+131,vin chaud
+132,bonnet
+132,gants
+133,jouet en bois
+133,papier cadeau
+134,bonnet
+134,pain d epices
+134,papier cadeau
+135,jouet en bois
+135,saucisson
+136,marrons
+136,pain d epices
+137,jouet en bois
+137,vin chaud
+138,bonnet
+138,gants
+139,gants
+139,papier cadeau
+140,bonnet
+140,pain d epices
+140,vin chaud
+141,jouet en bois
+141,saucisson
+142,bonnet
+142,saucisson
+143,bougie
+143,pain d epices
+143,vin chaud
+144,gants
+144,savon
+145,bougie
+145,pain d epices
+145,savon
+145,vin chaud
+146,bougie
+146,savon
+147,gants
+147,marrons
+147,saucisson
+148,gants
+148,saucisson
+148,savon
+149,jouet en bois
+149,marrons
+149,pain d epices
+150,papier cadeau
+150,savon
+151,fromage
+151,savon
+152,bougie
+152,pain d epices
+153,bonnet
+153,gants
+154,papier cadeau
+154,saucisson
+154,savon
+155,pain d epices
+155,papier cadeau
+156,boule de Noel
+156,pain d epices
+156,saucisson
+156,vin chaud
+157,fromage
+157,saucisson
+158,jouet en bois
+158,papier cadeau
+159,fromage
+159,jouet en bois
+159,marrons
+160,bonnet
+160,gants
+160,vin chaud
+161,jouet en bois
+161,pain d epices
+162,bougie
+162,saucisson
+162,savon
+163,bonnet
+163,marrons
+163,pain d epices
+164,bonnet
+164,pain d epices
+164,vin chaud
+165,bougie
+165,marrons
+165,saucisson
+166,bougie
+166,pain d epices
+166,papier cadeau
+166,savon
+167,bougie
+167,jouet en bois
+167,papier cadeau
+167,savon
+168,boule de Noel
+168,gants
+168,marrons
+169,bonnet
+169,gants
+169,marrons
+169,pain d epices
+170,boule de Noel
+170,pain d epices
+170,savon
+171,boule de Noel
+171,saucisson
+172,boule de Noel
+172,pain d epices
+172,savon
+173,bonnet
+173,vin chaud
+174,jouet en bois
+174,pain d epices
+175,fromage
+175,gants
+175,jouet en bois
+175,papier cadeau
+176,fromage
+176,pain d epices
+176,vin chaud
+177,bougie
+177,fromage
+177,jouet en bois
+177,vin chaud
+178,fromage
+178,marrons
+178,saucisson
+179,fromage
+179,marrons
+180,marrons
+180,vin chaud
+181,bougie
+181,papier cadeau
+182,fromage
+182,saucisson
+183,bonnet
+183,gants
+183,jouet en bois
+183,papier cadeau
+184,papier cadeau
+184,savon
+185,fromage
+185,gants
+185,saucisson
+186,bougie
+186,jouet en bois
+187,fromage
+187,jouet en bois
+187,marrons
+187,papier cadeau
+187,saucisson
+188,fromage
+188,papier cadeau
+189,bonnet
+189,bougie
+189,marrons
+190,jouet en bois
+190,pain d epices
+190,papier cadeau
+190,vin chaud
+191,jouet en bois
+191,pain d epices
+192,fromage
+192,marrons
+192,papier cadeau
+192,saucisson
+193,jouet en bois
+193,papier cadeau
+194,bougie
+194,pain d epices
+194,papier cadeau
+194,savon
+194,vin chaud
+195,bonnet
+195,boule de Noel
+195,gants
+196,boule de Noel
+196,pain d epices
+197,jouet en bois
+197,pain d epices
+197,papier cadeau
+197,vin chaud
+198,savon
+198,vin chaud
+199,bougie
+199,marrons
+200,bonnet
+200,marrons
+201,fromage
+201,saucisson
+202,boule de Noel
+202,fromage
+202,pain d epices
+202,vin chaud
+203,fromage
+203,gants
+203,jouet en bois
+203,papier cadeau
+203,saucisson
+204,fromage
+204,papier cadeau
+204,saucisson
+205,boule de Noel
+205,pain d epices
+206,bonnet
+206,pain d epices
+207,marrons
+207,savon
+208,gants
+208,papier cadeau
+209,pain d epices
+209,papier cadeau
+210,boule de Noel
+210,saucisson
+211,bonnet
+211,papier cadeau
+211,saucisson
+212,bonnet
+212,marrons
+212,vin chaud
+213,boule de Noel
+213,fromage
+214,bonnet
+214,marrons
+215,fromage
+215,jouet en bois
+215,papier cadeau
+216,bonnet
+216,marrons
+217,pain d epices
+217,vin chaud
+218,bougie
+218,savon
+219,bonnet
+219,fromage
+219,marrons
+219,pain d epices
+220,boule de Noel
+220,gants
+220,savon
+221,gants
+221,vin chaud
+222,bougie
+222,gants
+223,bougie
+223,boule de Noel
+223,gants
+224,bonnet
+224,bougie
+224,saucisson
+225,bonnet
+225,bougie
+225,gants
+226,bougie
+226,pain d epices
+226,papier cadeau
+226,savon
+226,vin chaud
+227,bonnet
+227,pain d epices
+228,bougie
+228,fromage
+229,bougie
+229,papier cadeau
+230,fromage
+230,savon
+231,bougie
+231,boule de Noel
+231,fromage
+231,marrons
+231,saucisson
+232,boule de Noel
+232,savon
+233,bougie
+233,boule de Noel
+233,marrons
+234,fromage
+234,saucisson
+235,pain d epices
+235,vin chaud
+236,bougie
+236,boule de Noel
+236,pain d epices
+237,fromage
+237,gants
+238,bougie
+238,pain d epices
+238,saucisson
+239,bonnet
+239,fromage
+239,savon
+240,fromage
+240,marrons
+241,boule de Noel
+241,saucisson
+241,vin chaud
+242,fromage
+242,saucisson
+243,boule de Noel
+243,papier cadeau
+243,vin chaud
+244,marrons
+244,pain d epices
+244,vin chaud
+245,fromage
+245,gants
+245,saucisson
+245,savon
+246,bonnet
+246,fromage
+246,gants
+246,saucisson
+247,jouet en bois
+247,papier cadeau
+248,gants
+248,savon
+248,vin chaud
+249,gants
+249,pain d epices
+249,saucisson
+250,bougie
+250,saucisson
+250,savon
